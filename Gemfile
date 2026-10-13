@@ -71,6 +71,8 @@ gem 'unicode-emoji'
 # for exporting data
 gem 'csv'
 
+# as MCP server SDK (Model Context Protocol)
+gem 'mcp', '~> 1.7'
 # FIXME: activesupport-7.0.8.7 expects those to be in the standard library, which they aren't anymore since 3.4.0
 gem 'drb'
 gem 'mutex_m'
