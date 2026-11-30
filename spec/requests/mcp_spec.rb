@@ -219,7 +219,7 @@ RSpec.describe 'MCP endpoint', type: :request do
       names = result_body['tools'].pluck('name')
       expect(names).to contain_exactly('server_info', 'list_projects', 'get_project',
                                        'search_projects', 'list_episodes', 'my_projects',
-                                       'create_update', 'join_project')
+                                       'create_update', 'join_project', 'update_project')
       expect_no_token_leak(read_raw)
     end
 
@@ -304,6 +304,16 @@ RSpec.describe 'MCP endpoint', type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(project.reload.users).to include(user)
+      expect_no_token_leak(write_raw)
+    end
+
+    it 'updates a project with a write token' do
+      project = create(:idea, originator: user)
+
+      tool_call('update_project', { project_id: project.id, description: 'updated text' }, write_raw)
+
+      expect(response).to have_http_status(:ok)
+      expect(project.reload.description).to eq('updated text')
       expect_no_token_leak(write_raw)
     end
 

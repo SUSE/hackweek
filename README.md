@@ -66,8 +66,8 @@ can run single-shot remote commands like `docker-compose exec hackweek rake db:m
 
 ## MCP
 The app exposes a [Model Context Protocol](https://modelcontextprotocol.io/) endpoint at
-`POST /mcp` (Streamable HTTP, stateless): project/episode search and reads, plus posting
-project updates and joining projects — every call authorized as the calling user.
+`POST /mcp` (Streamable HTTP, stateless): project/episode search and reads, plus updating
+projects, posting project updates and joining projects — every call authorized as the calling user.
 
 1. Log in, open your profile settings and mint an API token (read or write scope).
 2. Point any MCP client at `https://hackweek.opensuse.org/mcp` with header

@@ -6,7 +6,8 @@ class McpController < ApplicationController
   rescue_from ActionController::InvalidAuthenticityToken, with: :mcp_forgery_denial
 
   TOOLS = [ServerInfoTool, ListProjectsTool, GetProjectTool, SearchProjectsTool,
-           ListEpisodesTool, MyProjectsTool, CreateUpdateTool, JoinProjectTool].freeze
+           ListEpisodesTool, MyProjectsTool, CreateUpdateTool, JoinProjectTool,
+           UpdateProjectTool].freeze
 
   def create
     return head :unsupported_media_type unless request.media_type == 'application/json'
