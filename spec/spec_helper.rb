@@ -58,4 +58,10 @@ RSpec.configure do |config|
     # a real object. This is generally recommended.
     mocks.verify_partial_doubles = true
   end
+
+  config.before do
+    Rails.logger.debug '======================================================================'
+    Rails.logger.debug { "\n\n\n#{RSpec.current_example.metadata[:full_description]}\n\n\n" }
+    Rails.logger.debug '======================================================================'
+  end
 end
