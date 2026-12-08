@@ -68,6 +68,8 @@ gem 'lograge'
 gem 'listen'
 # for unicode/emoji validations
 gem 'unicode-emoji'
+# for exporting data
+gem 'csv'
 
 # FIXME: activesupport-7.0.8.7 expects those to be in the standard library, which they aren't anymore since 3.4.0
 gem 'drb'
