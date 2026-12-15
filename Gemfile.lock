@@ -127,7 +127,7 @@ GEM
       devise (>= 2.2)
     diff-lcs (1.6.2)
     docile (1.4.1)
-    drb (2.2.3)
+    drb (2.3.0)
     erb (6.0.7)
     erubi (1.13.1)
     execjs (2.10.0)
