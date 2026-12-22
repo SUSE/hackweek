@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'MCP endpoint', type: :request do
+RSpec.describe 'MCP endpoint' do
   include Devise::Test::IntegrationHelpers
 
   let(:json_headers) do
